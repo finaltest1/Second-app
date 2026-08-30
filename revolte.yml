@@ -1,0 +1,44 @@
+revolte:
+  version: '1'
+  project: Calc Proj
+  appName: Second app
+  env:
+    preview:
+      services:
+        rid_1:
+          name: second-app
+          type: WEB_APP
+          entryPoint: src/main.tsx
+          properties:
+            indexPage: index.html
+            errorPage: index.html
+    qa:
+      branch: qa
+      services:
+        rid_1:
+          name: second-app
+          type: WEB_APP
+          entryPoint: src/main.tsx
+          properties:
+            indexPage: index.html
+            errorPage: index.html
+    staging:
+      branch: staging
+      services:
+        rid_1:
+          name: second-app
+          type: WEB_APP
+          entryPoint: src/main.tsx
+          properties:
+            indexPage: index.html
+            errorPage: index.html
+    production:
+      branch: main
+      services:
+        rid_1:
+          name: second-app
+          type: WEB_APP
+          entryPoint: src/main.tsx
+          properties:
+            indexPage: index.html
+            errorPage: index.html
