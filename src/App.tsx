@@ -929,7 +929,11 @@ function Tasks() {
                   <motion.div
                     layout
                     draggable
-                    onDragStart={(e) => e.dataTransfer.setData("task", task.id)}
+                    onDragStart={(event) => {
+                      if ("dataTransfer" in event && event.dataTransfer) {
+                        event.dataTransfer.setData("task", task.id);
+                      }
+                    }}
                     className="board-task"
                     key={task.id}
                   >
