@@ -930,9 +930,8 @@ function Tasks() {
                     layout
                     draggable
                     onDragStart={(event) => {
-                      if ("dataTransfer" in event && event.dataTransfer) {
-                        event.dataTransfer.setData("task", task.id);
-                      }
+                      const dragEvent = event as unknown as DragEvent;
+                      dragEvent.dataTransfer?.setData("task", task.id);
                     }}
                     className="board-task"
                     key={task.id}
